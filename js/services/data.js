@@ -7,8 +7,8 @@ export async function searchDirectory(term='') {
   const pattern=`%${escaped}%`;
   const [profiles,communities,games]=await Promise.all([
     supabase.from('profile_cards').select('id,username,display_name,avatar_url,bio').ilike('username',pattern).limit(12),
-    supabase.from('communities').select('id,slug,name,description,visibility,member_count').eq('visibility','public').ilike('name',pattern).limit(12),
-    supabase.from('games').select('id,slug,title,genre').ilike('title',pattern).limit(12)
+    supabase.from('communities').select('id,slug,name,description,visibility,member_count,games!inner(slug)').eq('visibility','public').eq('games.slug','grand-theft-auto-vi').ilike('name',pattern).limit(12),
+    supabase.from('games').select('id,slug,title,genre').eq('slug','grand-theft-auto-vi').ilike('title',pattern).limit(12)
   ]);
   for(const result of [profiles,communities,games])if(result.error)throw result.error;
   return {profiles:profiles.data||[],communities:communities.data||[],games:games.data||[]};
@@ -16,7 +16,7 @@ export async function searchDirectory(term='') {
 
 export async function loadGames() {
   if(!supabase) return {data:null,error:null};
-  const result=await supabase.from('games').select('id,slug,title,genre,description,is_upcoming,catalog_note,supported_platforms,game_platforms(platforms(name,slug))').order('title').limit(400);
+  const result=await supabase.from('games').select('id,slug,title,genre,description,is_upcoming,catalog_note,supported_platforms,game_platforms(platforms(name,slug))').eq('slug','grand-theft-auto-vi').order('title').limit(1);
   return result;
 }
 

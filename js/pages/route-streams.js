@@ -16,7 +16,7 @@ function safeStreamUrl(value) {
 mountPage({
   page: 'streams',
   title: 'GTA Streams',
-  description: 'Find member-submitted Grand Theft Auto streams and share your own channel.',
+  description: 'Find member-submitted GTA VI streams and share your own channel.',
   backend: false,
   run: async function ({ root, configured }) {
     if (!configured || !supabase) {
@@ -26,30 +26,30 @@ mountPage({
 
     const auth = await getOptionalUser();
     if (auth.error) throw auth.error;
-    const gamesResult = await supabase.from('games').select('id,title').order('title').limit(100);
+    const gamesResult = await supabase.from('games').select('id,title').eq('slug','grand-theft-auto-vi').order('title').limit(1);
     if (gamesResult.error) throw gamesResult.error;
     const games = gamesResult.data || [];
     const form = auth.data.user && games.length
-      ? '<section class="surface surface-pad"><h2 class="section-title">Share a stream</h2><p class="muted tiny">Add a public channel link and choose which GTA title you are streaming. GameVault does not claim a stream is live.</p>' +
-        '<form class="form-stack" id="stream-form"><label class="field-wrap">GTA title<select class="select" name="game_id" required><option value="">Choose a GTA title</option>' +
+      ? '<section class="surface surface-pad"><h2 class="section-title">Share a stream</h2><p class="muted tiny">Add a public channel link for a GTA VI stream. GameVault does not claim a stream is live.</p>' +
+        '<form class="form-stack" id="stream-form"><label class="field-wrap">Game<select class="select" name="game_id" required><option value="">Choose GTA VI</option>' +
         games.map(function (game) { return '<option value="' + escapeHTML(game.id) + '">' + escapeHTML(game.title) + '</option>'; }).join('') +
         '</select></label><label class="field-wrap">Twitch, YouTube, or Kick link<input class="field" type="url" name="url" required placeholder="https://www.twitch.tv/yourchannel"></label>' +
         '<label class="field-wrap">Stream title<input class="field" name="title" maxlength="120" placeholder="Optional title"></label><div id="stream-feedback" role="status"></div><button class="btn btn-primary">Add stream link</button></form></section>'
       : auth.data.user
-        ? '<div class="state info"><h3>GTA catalog seed needed</h3><p>Apply the GameVault catalog migration and seed before adding streams.</p></div>'
-        : '<section class="surface surface-pad"><h2 class="section-title">Share a GTA stream</h2><p class="muted tiny">Sign in to add a stream link for a GTA title.</p><a class="btn btn-primary" href="/pages/login.html?next=%2Fpages%2Fstreams.html">Sign in</a></section>';
+        ? '<div class="state info"><h3>GTA VI catalog seed needed</h3><p>Apply the GTA VI catalog seed before adding streams.</p></div>'
+        : '<section class="surface surface-pad"><h2 class="section-title">Share a GTA VI stream</h2><p class="muted tiny">Sign in to add a stream link for GTA VI.</p><a class="btn btn-primary" href="/pages/login.html?next=%2Fpages%2Fstreams.html">Sign in</a></section>';
 
     root.innerHTML = '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>Member-submitted links.</strong> Open a channel to check its current status on the streaming service.</span></div>' +
-      form + '<h2 class="section-title" style="margin-top:22px">Member-submitted GTA streams</h2><div id="stream-list"><div class="state loading">Loading public stream links…</div></div>';
+      form + '<h2 class="section-title" style="margin-top:22px">Member-submitted GTA VI streams</h2><div id="stream-list"><div class="state loading">Loading public stream links…</div></div>';
     const list = root.querySelector('#stream-list');
     const result = await supabase.from('stream_links')
-      .select('id,user_id,title,url,game_id,created_at,games!inner(title,franchise)')
-      .eq('is_public', true).eq('games.franchise', 'grand-theft-auto')
+      .select('id,user_id,title,url,game_id,created_at,games!inner(title,slug)')
+      .eq('is_public', true).eq('games.slug', 'grand-theft-auto-vi')
       .order('created_at', { ascending: false }).limit(40);
     if (result.error) {
       list.innerHTML = '<div class="state error"><h3>Stream links could not load</h3><p>' + escapeHTML(result.error.message) + '</p></div>';
     } else if (!result.data?.length) {
-      list.innerHTML = '<div class="state"><h3>No GTA streams listed</h3><p>When members share a public stream link, it will appear here.</p></div>';
+      list.innerHTML = '<div class="state"><h3>No GTA VI streams listed</h3><p>When members share a public stream link, it will appear here.</p></div>';
     } else {
       const userIds = [...new Set(result.data.map(function (item) { return item.user_id; }))];
       const profiles = userIds.length
@@ -60,7 +60,7 @@ mountPage({
       list.innerHTML = '<div class="grid grid-2">' + result.data.map(function (item) {
         const url = safeStreamUrl(item.url);
         const person = people.get(item.user_id);
-        return '<article class="surface surface-pad"><p class="eyebrow">' + escapeHTML(item.games?.title || 'Grand Theft Auto') + '</p>' +
+        return '<article class="surface surface-pad"><p class="eyebrow">' + escapeHTML(item.games?.title || 'GTA VI') + '</p>' +
           '<h3 class="section-title">' + escapeHTML(item.title || 'Stream link') + '</h3><p class="muted tiny">' +
           escapeHTML(person?.display_name || person?.username || 'GameVault member') + ' · Added ' + new Date(item.created_at).toLocaleDateString() + '</p>' +
           (url ? '<a class="btn btn-primary" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">Open stream ↗</a>' :
@@ -93,7 +93,7 @@ mountPage({
         feedback.className = 'state error';
         button.disabled = false;
       } else {
-        feedback.textContent = 'Stream link added to the selected GTA title.';
+        feedback.textContent = 'GTA VI stream link added.';
         feedback.className = 'state success';
         currentForm.reset();
         button.disabled = false;

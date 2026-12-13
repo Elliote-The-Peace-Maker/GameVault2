@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(51);
+select plan(55);
 
 -- Stable throwaway users are inserted as the local database owner. The auth
 -- trigger creates their private VEXRA profile/settings records.
@@ -164,8 +164,21 @@ select is((select count(*)::int from public.game_progress_entries where user_id=
 select lives_ok($$update public.game_progress_entries set title='Cross-account overwrite' where user_id='10000000-0000-4000-8000-000000000002' and title='Account B private progress fixture'$$,'account A update cannot target account B progress');
 reset role;
 select is((select title from public.game_progress_entries where user_id='10000000-0000-4000-8000-000000000002'),'Account B private progress fixture','account A cannot alter account B progress');
+insert into public.gta_vi_relationship_entries(user_id,game_id,entry_type,title,decision_note)
+select '10000000-0000-4000-8000-000000000002',id,'story-choice','Account B private relationship fixture','Private fixture.'
+from public.games where slug='grand-theft-auto-vi';
 set local role authenticated;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',true);
+select lives_ok($$insert into public.gta_vi_relationship_entries(user_id,game_id,entry_type,title,decision_note)
+  select '10000000-0000-4000-8000-000000000001',id,'story-choice','Account A private relationship fixture','Player-entered observation.'
+  from public.games where slug='grand-theft-auto-vi'$$,'player can save an owned GTA VI relationship note');
+select is((select count(*)::int from public.gta_vi_relationship_entries where user_id='10000000-0000-4000-8000-000000000002'),0,'relationship journal entries from another account remain private');
+select throws_ok($$insert into public.gta_vi_relationship_entries(user_id,game_id,entry_type,title)
+  select '10000000-0000-4000-8000-000000000002',id,'story-choice','Cross-account relationship fixture'
+  from public.games where slug='grand-theft-auto-vi'$$,'42501',null,'player cannot create another account relationship notes');
+select throws_ok($$insert into public.gta_vi_relationship_entries(user_id,game_id,entry_type,title)
+  select '10000000-0000-4000-8000-000000000001',id,'story-choice','Wrong game relationship fixture'
+  from public.games where slug='rls-policy-fixture'$$,'42501',null,'relationship journal accepts only GTA VI catalog rows');
 select lives_ok($$insert into public.game_news(game_id,title,summary,source_label,source_url,created_by)
   select id,'RLS news fixture','A moderator review test.','Rockstar Newswire','https://www.rockstargames.com/newswire','10000000-0000-4000-8000-000000000001'
   from public.games where slug='rls-policy-fixture'$$,'signed-in player can submit a pending source link');

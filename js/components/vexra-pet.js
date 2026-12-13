@@ -3,7 +3,7 @@ import { supabase, SUPABASE_CONFIGURED, getOptionalUser } from '../services/supa
 const PET_IMAGE = '/assets/vault-guide-skull.png';
 const FIRE_IMAGE = '/assets/vault-guide-fire.svg';
 const QUICK_PROMPTS = [
-  'Help me find a GTA title',
+  'Help me find GTA VI information',
   'Help me find a GTA crew',
   'How do I update my profile?'
 ];
@@ -106,7 +106,7 @@ export function mountVexraPet(root) {
 
   function drawWelcome() {
     log.replaceChildren();
-    addMessage('assistant', "Hey, player! I'm Vault Guide. I can help you explore Grand Theft Auto titles, find a world, and use the GameVault community.");
+    addMessage('assistant', "Hey, player! I'm Vault Guide. I can help you explore GTA VI, Leonida, and the GameVault community.");
     prompts.hidden = false;
   }
 

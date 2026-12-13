@@ -1,10 +1,10 @@
 export const THEMES = [
-  { id: 'vice-city', name: 'Vice City', era: '1986 / Leonida', description: 'Neon pink, ocean cyan, and midnight blue.', colors: ['#ff3e9d', '#50e5f1'] },
-  { id: 'liberty-city', name: 'Liberty City', era: 'Classic / GTA III', description: 'Concrete slate, amber streetlights, and cold blue.', colors: ['#e0ad60', '#73c8e9'] },
-  { id: 'san-andreas', name: 'San Andreas', era: '1992', description: 'Sunset orange, palm green, and warm dusk.', colors: ['#f69a4c', '#86c982'] },
-  { id: 'gta-iv', name: 'Liberty City · GTA IV', era: '2008', description: 'Steel blue, graphite, and restrained gold.', colors: ['#dbb465', '#79aee8'] },
-  { id: 'los-santos', name: 'Los Santos', era: '2013', description: 'Coastal blue, cream, and sunset coral.', colors: ['#e9a95c', '#69c9e9'] },
-  { id: 'leonida', name: 'Leonida', era: 'Modern day', description: 'Tropical aqua, hot coral, and humid night.', colors: ['#fb688f', '#50d8c7'] },
+  { id: 'vice-city', name: 'Vice City Nights', era: 'NEON COAST', description: 'Neon pink, ocean cyan, and midnight blue.', colors: ['#ff3e9d', '#50e5f1'] },
+  { id: 'liberty-city', name: 'Leonida Concrete', era: 'CITY LIGHTS', description: 'Warm streetlights, slate, and coastal blue.', colors: ['#e0ad60', '#73c8e9'] },
+  { id: 'san-andreas', name: 'Keys at Dusk', era: 'GULF HORIZON', description: 'Sunset orange, palm green, and warm dusk.', colors: ['#f69a4c', '#86c982'] },
+  { id: 'gta-iv', name: 'Midnight Highway', era: 'AFTER HOURS', description: 'Steel blue, graphite, and restrained gold.', colors: ['#dbb465', '#79aee8'] },
+  { id: 'los-santos', name: 'Ocean Drive', era: 'SOUTH BEACH', description: 'Coastal blue, cream, and sunset coral.', colors: ['#e9a95c', '#69c9e9'] },
+  { id: 'leonida', name: 'Leonida Coast', era: 'TROPICAL NIGHT', description: 'Tropical aqua, hot coral, and humid night.', colors: ['#fb688f', '#50d8c7'] },
 ];
 
 const STORAGE_KEY = 'gamevault-ui-theme';

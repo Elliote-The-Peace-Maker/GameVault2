@@ -48,7 +48,7 @@ export function inspectCoreSchema() {
 }
 
 export function backendNotice() {
-  return '<div class="status-banner" role="status"><span>◈</span><span><strong>Backend not configured.</strong> This page is not connected to GameVault member data yet. Add the Supabase URL and publishable key, then apply the included migrations. The GTA catalog preview uses curated local data.</span></div>';
+  return '<div class="status-banner" role="status"><span>◈</span><span><strong>Backend not configured.</strong> This page is not connected to GameVault member data yet. Add the Supabase URL and publishable key, then apply the included migrations. The GTA VI catalog preview uses curated local data.</span></div>';
 }
 
 export async function requireUser({ redirect = false } = {}) {

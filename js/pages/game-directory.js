@@ -30,39 +30,38 @@ function gameCard(game) {
 
 mountPage({
   page: 'games',
-  title: 'Grand Theft Auto games',
-  description: 'A curated timeline from the original top-down releases through Grand Theft Auto VI.',
+  title: 'Grand Theft Auto VI',
+  description: 'The GameVault home for GTA VI, Leonida, and the player community.',
   backend: false,
   run: async function ({ root, configured }) {
     let games = catalog;
     if (configured) {
       const result = await loadGames();
       if (result.error) {
-        root.insertAdjacentHTML('beforeend', '<div class="state error"><h3>GTA catalog could not load</h3><p>' +
+          root.insertAdjacentHTML('beforeend', '<div class="state error"><h3>GTA VI catalog could not load</h3><p>' +
           escapeHTML(result.error.message) + '</p><button class="btn" onclick="location.reload()">Retry</button></div>');
       } else {
         games = (result.data || []).map(normalizeGame).filter(Boolean);
         if (games.length < catalog.length) {
-          root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>Catalog seed needed.</strong> The connected database currently has ' +
-            games.length + ' of ' + catalog.length + ' curated GTA entries. Apply the GameVault migration and catalog seed to complete the directory.</span></div>');
+          root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>GTA VI catalog setup needed.</strong> Apply the GameVault catalog seed so GTA VI details load from Supabase.</span></div>');
         } else {
-          root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">✓</span><span><strong>Connected to Supabase.</strong> GTA game records are loaded from the catalog.</span></div>');
+          root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">✓</span><span><strong>Connected to Supabase.</strong> GTA VI game details are loaded from the catalog.</span></div>');
         }
       }
     } else {
-      root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>Backend not configured.</strong> Showing the bundled GTA catalog only; accounts, libraries, communities, and activity are not live.</span></div>');
+      root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>Backend not configured.</strong> Showing the bundled GTA VI catalog entry; accounts, libraries, communities, and activity are not live.</span></div>');
     }
 
     const genres = Array.from(new Set(games.map(function (game) { return game.genre; }).filter(Boolean))).sort();
     const platforms = Array.from(new Set(games.flatMap(function (game) { return game.platforms || []; }))).sort();
     root.insertAdjacentHTML('beforeend',
-      '<section class="gv-games-intro"><div><p class="eyebrow">ONE SERIES · EVERY ERA</p><h2>Choose your world</h2><p>Find a title, revisit a city, or jump to the next chapter.</p></div><a class="btn btn-primary" href="/games/library/">My GTA library ' + icon('arrow-right') + '</a></section>' +
-      '<div class="toolbar gv-catalog-filters"><label class="field-wrap">Search<input class="field" id="game-search" placeholder="Title, city, or year"></label>' +
+      '<section class="gv-games-intro"><div><p class="eyebrow">ONE GAME · ONE COMMUNITY</p><h2>Enter Leonida</h2><p>Find the GTA VI hub, explore Vice City, and make this your home for the game.</p></div><a class="btn btn-primary" href="/games/library/">My GTA VI library ' + icon('arrow-right') + '</a></section>' +
+      '<div class="toolbar gv-catalog-filters"><label class="field-wrap">Search<input class="field" id="game-search" placeholder="GTA VI, Vice City, Leonida"></label>' +
       '<label class="field-wrap">Type<select class="select" id="game-genre"><option value="">All entries</option>' + genres.map(function (genre) { return '<option>' + escapeHTML(genre) + '</option>'; }).join('') + '</select></label>' +
       '<label class="field-wrap">Platform<select class="select" id="game-platform"><option value="">All platforms</option>' + platforms.map(function (platform) { return '<option>' + escapeHTML(platform) + '</option>'; }).join('') + '</select></label>' +
-      '</div><p class="muted tiny">' + games.length + ' curated catalog entries · Every title now has a real game screenshot or cover for this local prototype. Image sources and rights status are recorded in the asset manifest; original GameVault art remains as a fallback.</p>' +
+      '</div><p class="muted tiny">' + games.length + ' GTA VI catalog entry · Cover references and their rights status are recorded in the asset manifest. Original GameVault art remains as a fallback.</p>' +
       '<div class="gv-catalog-grid" id="game-grid">' + games.map(gameCard).join('') + '</div>' +
-      '<div class="state" id="game-no-results" hidden><h3>No matching titles</h3><p>Try another game, era, or platform.</p></div>'
+      '<div class="state" id="game-no-results" hidden><h3>No matching GTA VI details</h3><p>Try another title, place, genre, or platform keyword.</p></div>'
     );
     const search = root.querySelector('#game-search');
     const genre = root.querySelector('#game-genre');

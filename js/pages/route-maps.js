@@ -1,33 +1,14 @@
 import worlds from '../../data/gta-worlds.json';
+import atlasMaps from '../../data/gta-atlas.json';
 import catalog from '../../data/game-catalog.json';
 import { mountPage } from './runtime.js';
 import { escapeHTML, supabase, SUPABASE_CONFIGURED, getOptionalUser } from '../services/supabase.js';
 
 const mapDrawings = {
-  'liberty-city': {
-    land: 'M26 0H268L304 44L277 90L311 132L265 180L290 300H0V72ZM352 0H600V300H315L338 235L307 197L350 150L323 92Z',
-    roads: ['M40 34H249L273 61L250 88L280 122L244 165L265 263', 'M80 8L84 80L118 111L111 184L137 226L133 294', 'M214 5L202 55L224 92L198 130L212 180L185 220L197 294', 'M382 32L418 76L396 118L440 158L415 201L455 259', 'M526 8L500 64L520 111L485 155L506 208L482 288'],
-    labels: [['44','56','PORT'],['406','95','MIDTOWN'],['458','236','ISLAND']]
-  },
   'vice-city': {
     land: 'M0 0H246L260 36L228 70L247 106L220 145L236 180L202 220L222 300H0ZM365 0H600V300H400L378 263L407 222L380 185L408 146L377 108L398 68Z',
     roads: ['M27 30H216L235 50L205 78L225 111L197 145L217 178L183 215L202 270', 'M98 0L103 56L78 90L112 122L83 159L112 199L92 240L103 300', 'M173 3L164 49L190 82L162 116L187 153L158 193L176 236L166 296', 'M413 23L440 62L414 98L444 134L416 168L447 204L421 244L444 292', 'M530 0L520 60L546 96L516 139L546 177L518 222L540 270'],
     labels: [['43','79','OCEAN BEACH'],['455','76','VICE CITY'],['292','150','CAUSEWAY']]
-  },
-  'san-andreas': {
-    land: 'M124 0H465L520 41L493 88L552 125L531 183L580 218L552 300H58L28 265L69 220L44 176L81 134L59 86L99 49Z',
-    roads: ['M100 49L174 74L241 67L293 92L366 84L430 111L509 104', 'M68 148L142 139L211 158L279 145L350 174L424 162L539 190', 'M112 256L160 209L213 184L250 126L309 101L344 51L389 28', 'M220 282L252 230L294 197L321 154L365 122L398 86L466 53', 'M80 94L152 108L200 95L254 111L314 108L367 135L452 130'],
-    labels: [['177','121','LOS SANTOS'],['374','214','DESERT'],['394','58','NORTH']]
-  },
-  'london': {
-    land: 'M0 38L142 0L228 20L293 0L406 27L600 0V300H416L361 278L270 300L192 273L101 300L0 266Z',
-    roads: ['M15 84L102 44L185 63L244 39L309 66L377 50L460 74L572 41', 'M24 142L103 111L179 128L243 98L323 126L390 111L465 136L577 103', 'M13 213L100 175L184 196L248 164L328 191L399 177L475 204L590 168', 'M136 8L150 70L127 119L166 168L145 223L187 283', 'M343 12L332 72L363 117L334 164L371 211L350 291'],
-    labels: [['64','100','WEST END'],['391','90','CITY'],['445','226','RIVER']]
-  },
-  'anywhere-city': {
-    land: 'M0 0H600V300H0Z',
-    roads: ['M0 52H600','M0 111H600','M0 172H600','M0 235H600','M63 0V300','M133 0V300','M207 0V300','M282 0V300','M356 0V300','M431 0V300','M505 0V300','M574 0V300', 'M0 284L600 15'],
-    labels: [['73','40','DOWNTOWN'],['343','154','INDUSTRIAL'],['436','260','DISTRICT 3']]
   },
   'leonida': {
     land: 'M0 0H600V100L558 122L540 156L511 173L496 211L463 221L449 261L412 275L400 300H0Z M0 184L65 169L98 180L110 212L87 235L35 249L0 240Z M516 26L541 17L558 31L548 57L525 61L510 45Z',
@@ -49,7 +30,6 @@ function mapArt(world, options = {}) {
 }
 
 const liveMapSpecs = [
-  { key: 'gta-online-los-santos', slug: 'san-andreas', eyebrow: 'GTA ONLINE · COMMUNITY MAP', name: 'Los Santos & San Andreas', summary: 'A community layer for landmarks, activities, businesses, collectibles, and shared crew routes.', note: 'Community-submitted pins; not live player tracking or Rockstar telemetry.' },
   { key: 'gta-vi-leonida', slug: 'leonida', eyebrow: 'GTA VI · LEONIDA PREVIEW', name: 'Leonida Field Map', summary: 'A preview layer for community discoveries and source notes as reliable map information becomes available.', note: 'No live GTA VI location feed is connected, and this preview contains no invented discoveries.' }
 ];
 
@@ -60,7 +40,7 @@ function liveMapCard(spec) {
     '<div class="gv-live-map-info"><span data-feed-status role="status">Checking map connection…</span><span data-pin-count>0 public pins</span></div>' +
     '<div class="gv-live-map-filters" aria-label="Filter map pins">' + ['all','activity','collectible','business','landmark','route'].map(function (category) { return '<button class="gv-map-filter' + (category === 'all' ? ' is-active' : '') + '" type="button" data-map-filter="' + category + '">' + (category === 'all' ? 'All' : category) + '</button>'; }).join('') + '</div>' +
     '<div class="gv-live-map-content"><div class="gv-live-pin-list" data-marker-list></div><div class="gv-live-pin-detail" data-pin-detail role="status">Choose a public pin to read its details. Map positions are illustrative and community supplied.</div></div>' +
-    '<form class="gv-map-pin-form" data-map-form><div class="gv-map-form-heading"><div><p class="eyebrow">CONTRIBUTE TO THE ATLAS</p><h4>Add a community pin</h4></div><a href="/pages/subscriptions.html#addons">Crew map add-ons ↗</a></div>' +
+    '<form class="gv-map-pin-form" data-map-form><div class="gv-map-form-heading"><div><p class="eyebrow">CONTRIBUTE TO THE ATLAS</p><h4>Add a community pin</h4></div><a href="/pages/subscriptions.html">Free tools &amp; links ↗</a></div>' +
     '<p class="tiny muted">Click the schematic to choose an approximate point. Pins stay private until a moderator approves them.</p><div class="gv-map-pin-fields"><label class="field-wrap">Pin title<input class="field" name="title" maxlength="100" required placeholder="Name this place or activity"></label>' +
     '<label class="field-wrap">Type<select class="select" name="category"><option value="activity">Activity</option><option value="collectible">Collectible</option><option value="business">Business</option><option value="landmark">Landmark</option><option value="route">Crew route</option><option value="other">Other</option></select></label>' +
     '<label class="field-wrap gv-map-wide">Description<textarea class="textarea" name="description" maxlength="1200" placeholder="What should another player know?"></textarea></label>' +
@@ -70,7 +50,11 @@ function liveMapCard(spec) {
 }
 
 function liveMapsPanel() {
-  return '<section class="gv-live-maps" id="live-maps"><div class="home-section-heading"><div><p class="eyebrow">COMMUNITY MAP ROOM</p><h2>Live map layers</h2><p>Shared GameVault pins refresh through Supabase Realtime after the backend is configured. Updates are community reports, not in-game telemetry.</p></div><a href="/pages/subscriptions.html#addons">Explore map add-ons ↗</a></div><div class="gv-live-map-grid">' + liveMapSpecs.map(liveMapCard).join('') + '</div></section>';
+  return '<section class="gv-live-maps" id="live-maps"><div class="home-section-heading"><div><p class="eyebrow">COMMUNITY MAP ROOM</p><h2>Live map layers</h2><p>Shared GameVault pins refresh through Supabase Realtime after the backend is configured. Updates are community reports, not in-game telemetry.</p></div><a href="/pages/subscriptions.html">All tools are free ↗</a></div><div class="gv-live-map-grid">' + liveMapSpecs.map(liveMapCard).join('') + '</div></section>';
+}
+
+function interactiveMapPanel() {
+  return '<section class="gv-external-map surface surface-pad" aria-labelledby="gv-external-map-title"><div class="home-section-heading"><div><p class="eyebrow">COMMUNITY-MAINTAINED MAP</p><h2 id="gv-external-map-title">GTA VI interactive map</h2><p>Explore locations, search markers, and keep progress with the map author’s tool. This is an independent external map, not an official Rockstar service.</p></div><a class="btn" href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener noreferrer">Open map in new tab ↗</a></div><div class="gv-external-map-frame"><iframe src="https://jeanropke.github.io/GTAVIMap/" title="Independent GTA VI interactive map by Jean Ropke" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="fullscreen"></iframe></div><p class="gv-external-map-note">Provided by <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener noreferrer">Jean Ropke’s GTAVIMap</a>. Saved markers and progress belong to that map and your browser; GameVault does not receive or sync them. The map’s original code is not copied into GameVault.</p></section>';
 }
 
 function renderMapPin(card, marker) {
@@ -245,37 +229,83 @@ function gameLinks(world) {
 }
 
 function mapCard(world) {
-  return '<article class="surface gv-map-card" data-world="' + escapeHTML(world.name.toLowerCase()) + ' ' + escapeHTML(world.era.toLowerCase()) + '">' +
+  return '<article class="surface gv-map-card" data-search="' + escapeHTML((world.name + ' ' + world.era + ' ' + world.description).toLowerCase()) + '">' +
     mapArt(world) + '<div class="gv-map-meta"><p class="eyebrow">' + escapeHTML(world.era) + '</p><h2>' + escapeHTML(world.name) + '</h2>' +
     '<p>' + escapeHTML(world.description) + '</p><p class="tiny muted">' + escapeHTML(world.map_note) + '</p>' +
     '<div class="gv-map-games">' + gameLinks(world) + '</div></div></article>';
 }
 
+function atlasCard(map) {
+  const imageAlt = 'Map image for ' + map.title + ' · ' + map.game_label;
+  const relatedGames = map.games.map(function (slug) {
+    const game = catalog.find(function (item) { return item.slug === slug; });
+    return game ? '<a href="/games/' + encodeURIComponent(game.slug) + '/">' + escapeHTML(game.title) + ' ↗</a>' : '';
+  }).filter(Boolean).join('');
+  const searchText = [map.title, map.game_label, map.era, map.description, map.note].join(' ').toLowerCase();
+  return '<article class="surface gv-atlas-card" data-search="' + escapeHTML(searchText) + '">' +
+    '<button class="gv-atlas-preview" type="button" data-view-map data-map-title="' + escapeHTML(map.title) + '" data-map-caption="' + escapeHTML(map.game_label + ' · ' + map.era) + '" data-map-image="' + escapeHTML(map.image) + '" aria-label="View full-size map: ' + escapeHTML(map.title) + '">' +
+      '<img src="' + escapeHTML(map.image) + '" alt="' + escapeHTML(imageAlt) + '" loading="lazy" decoding="async"><span>View full map</span></button>' +
+    '<div class="gv-map-meta"><p class="eyebrow">' + escapeHTML(map.era) + '</p><h3>' + escapeHTML(map.title) + '</h3><p class="gv-atlas-game-label">' + escapeHTML(map.game_label) + '</p>' +
+      '<p>' + escapeHTML(map.description) + '</p><p class="tiny muted">' + escapeHTML(map.note) + '</p>' +
+      (relatedGames ? '<div class="gv-map-games">' + relatedGames + '</div>' : '') + '</div></article>';
+}
+
+function mapViewer() {
+  return '<dialog class="gv-map-viewer" aria-labelledby="gv-map-viewer-title"><div class="gv-map-viewer-bar"><div><p class="eyebrow">GAMEVAULT ATLAS</p><h2 id="gv-map-viewer-title" data-viewer-title>Map preview</h2><p data-viewer-caption></p></div><button class="btn gv-map-viewer-close" type="button" data-close-viewer aria-label="Close map preview">Close</button></div>' +
+    '<img data-viewer-image alt="" src=""><div class="gv-map-viewer-footer"><span>Supplied static map image · source and usage rights are not documented in the archive.</span><a data-viewer-open href="#" target="_blank" rel="noopener">Open full image ↗</a></div></dialog>';
+}
+
+function initMapViewer(root) {
+  const dialog = root.querySelector('.gv-map-viewer');
+  const image = dialog.querySelector('[data-viewer-image]');
+  const close = function () {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  };
+  root.querySelectorAll('[data-view-map]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      dialog.querySelector('[data-viewer-title]').textContent = button.dataset.mapTitle;
+      dialog.querySelector('[data-viewer-caption]').textContent = button.dataset.mapCaption;
+      image.src = button.dataset.mapImage;
+      image.alt = 'Full-size map image: ' + button.dataset.mapTitle;
+      dialog.querySelector('[data-viewer-open]').href = button.dataset.mapImage;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    });
+  });
+  dialog.querySelector('[data-close-viewer]').addEventListener('click', close);
+  dialog.addEventListener('click', function (event) { if (event.target === dialog) close(); });
+  dialog.addEventListener('close', function () { image.removeAttribute('src'); });
+}
+
 mountPage({
   page: 'maps',
   title: 'GTA Worlds & Maps',
-  description: 'Explore the cities, states, and eras that connect Grand Theft Auto games.',
+  description: 'Explore Leonida and Vice City through the GTA VI community atlas.',
   backend: false,
   run: async function ({ root, configured }) {
     root.insertAdjacentHTML('beforeend',
-      '<div class="status-banner"><span aria-hidden="true">⌖</span><span><strong>GameVault world atlas.</strong> These original schematic guides connect GTA places and eras; they do not reproduce official in-game maps.</span></div>' +
-      '<div class="toolbar"><label class="field-wrap" style="flex:1;min-width:220px">Find a world or era<input class="field" id="world-search" placeholder="Vice City, Liberty City, 1992…"></label>' +
-      '<a class="btn btn-primary" href="/games/index.html">Browse GTA games</a></div>' +
-      '<p class="muted tiny">' + worlds.length + ' world guides · Select a connected game to open its GameVault page.</p>' +
-      '<div class="gv-map-grid" id="world-grid">' + worlds.map(mapCard).join('') + '</div>' +
-      '<div class="state" id="world-empty" hidden><h3>No matching world</h3><p>Try another GTA city or era.</p></div>' +
+      '<div class="status-banner"><span aria-hidden="true">⌖</span><span><strong>GTA VI world atlas.</strong> These original schematic guides focus on Leonida and Vice City; they do not reproduce official in-game maps.</span></div>' +
+      '<div class="toolbar"><label class="field-wrap" style="flex:1;min-width:220px">Find a GTA VI map or place<input class="field" id="world-search" placeholder="Vice City, Leonida, Keys…"></label>' +
+      '<a class="btn btn-primary" href="/games/grand-theft-auto-vi/">Open GTA VI hub</a></div>' +
+      '<p class="muted tiny">' + atlasMaps.length + ' supplied map images · ' + worlds.length + ' GTA VI world guide. Images are static references; source and usage rights are not documented in the archive.</p>' +
+      '<section class="gv-atlas-section" aria-labelledby="gv-atlas-heading"><div class="home-section-heading"><div><p class="eyebrow">LEONIDA MAP ARCHIVE</p><h2 id="gv-atlas-heading">GTA VI maps</h2><p>Browse the supplied Leonida and Vice City map references. Open any image for a larger view.</p></div></div>' +
+      '<div class="gv-atlas-grid" id="atlas-grid">' + atlasMaps.map(atlasCard).join('') + '</div></section>' +
+      '<section class="gv-world-section"><div class="home-section-heading"><div><p class="eyebrow">LEONIDA FIELD GUIDE</p><h2>Places in GTA VI</h2><p>Explore the world setting currently covered by the GameVault atlas.</p></div></div><div class="gv-map-grid" id="world-grid">' + worlds.map(mapCard).join('') + '</div></section>' +
+      '<div class="state" id="world-empty" hidden><h3>No matching map</h3><p>Try a different GTA VI place or region.</p></div>' + mapViewer() +
       '<p class="gv-theme-note">GameVault is an independent fan community and is not affiliated with Rockstar Games. Game details and release information may change; consult official sources for current announcements.</p>'
     );
-    root.insertAdjacentHTML('afterbegin', liveMapsPanel());
+    root.insertAdjacentHTML('afterbegin', liveMapsPanel() + interactiveMapPanel());
     initLiveMaps(root);
+    initMapViewer(root);
     const search = root.querySelector('#world-search');
-    const cards = Array.from(root.querySelectorAll('.gv-map-card'));
+    const cards = Array.from(root.querySelectorAll('.gv-map-card,.gv-atlas-card'));
     const empty = root.querySelector('#world-empty');
     search.addEventListener('input', function () {
       const term = search.value.trim().toLowerCase();
       let visible = 0;
       cards.forEach(function (card) {
-        const show = !term || card.dataset.world.includes(term) || card.textContent.toLowerCase().includes(term);
+        const show = !term || card.dataset.search.includes(term) || card.textContent.toLowerCase().includes(term);
         card.hidden = !show;
         if (show) visible += 1;
       });

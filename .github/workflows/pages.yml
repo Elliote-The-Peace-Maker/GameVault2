@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GAMEVAULT_PAGES_BASE: /GameVault2/
+      # These values are bundled into browser code and must be publishable
+      # Supabase settings only. Never put a service-role key in this workflow.
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4

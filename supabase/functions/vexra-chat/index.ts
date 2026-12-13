@@ -1,14 +1,17 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+import { corsHeadersFor, isAllowedOrigin } from '../_shared/cors.ts';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 Deno.serve(async (request: Request) => {
+  const origin = request.headers.get('origin');
+  const corsHeaders = corsHeadersFor(origin);
+  const json = (body: Record<string, unknown>, status = 200) => new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+
+  if (!isAllowedOrigin(origin)) return json({ error: 'Origin not allowed.' }, 403);
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
 
@@ -96,10 +99,3 @@ Deno.serve(async (request: Request) => {
     return json({ error: 'Vault Guide chat hit a temporary problem. Please try again.' }, 500);
   }
 });
-
-function json(body: Record<string, unknown>, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  });
-}

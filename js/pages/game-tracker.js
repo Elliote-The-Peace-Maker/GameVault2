@@ -70,7 +70,7 @@ export async function mountGameTracker(container, { game, configured }) {
   const labels = featureSet.categories.map(key => categoryLabels[key] || key);
   const options = featureSet.categories.map(key => `<option value="${safe(key)}">${safe(categoryLabels[key] || key)}</option>`).join('');
   const upcoming = featureSet.mode === 'pre-release';
-  container.innerHTML = `<section class="surface gv-tracker"><div class="gv-tracker-head"><div><p class="eyebrow">${upcoming ? 'BEFORE LAUNCH' : 'YOUR PLAYER LOG'}</p><h2>${upcoming ? 'Launch watchlist' : `Your ${safe(game.title)} tracker`}</h2><p class="muted">${safe(featureSet.note)} This is a private, player-entered checklist; it does not connect to Rockstar or verify in-game progress.</p></div><div class="gv-tracker-head-mark">${icon(upcoming ? 'notifications' : 'history')}</div></div><div class="gv-tracker-chips">${labels.map(label => `<span class="pill">${safe(label)}</span>`).join('')}</div><div class="gv-tracker-quicklinks"><a class="btn" href="/pages/challenges.html">Challenges & rankings ${icon('arrow-right')}</a><a class="btn" href="/pages/history.html">Achievements & history ${icon('arrow-right')}</a><a class="btn" href="/pages/maps.html">Worlds & maps ${icon('arrow-right')}</a><a class="btn" href="/pages/subscriptions.html">Membership options ${icon('arrow-right')}</a></div><div class="gv-tracker-content" id="gv-tracker-content"><div class="state loading">Checking your account…</div></div></section>`;
+  container.innerHTML = `<section class="surface gv-tracker"><div class="gv-tracker-head"><div><p class="eyebrow">${upcoming ? 'BEFORE LAUNCH' : 'YOUR PLAYER LOG'}</p><h2>${upcoming ? 'Launch watchlist' : `Your ${safe(game.title)} tracker`}</h2><p class="muted">${safe(featureSet.note)} This is a private, player-entered checklist; it does not connect to Rockstar or verify in-game progress.</p></div><div class="gv-tracker-head-mark">${icon(upcoming ? 'notifications' : 'history')}</div></div><div class="gv-tracker-chips">${labels.map(label => `<span class="pill">${safe(label)}</span>`).join('')}</div><div class="gv-tracker-quicklinks"><a class="btn" href="/pages/challenges.html">Challenges & rankings ${icon('arrow-right')}</a><a class="btn" href="/pages/history.html">Achievements & history ${icon('arrow-right')}</a><a class="btn" href="/pages/maps.html">Worlds & maps ${icon('arrow-right')}</a><a class="btn" href="/pages/subscriptions.html">Free tools & links ${icon('arrow-right')}</a></div><div class="gv-tracker-content" id="gv-tracker-content"><div class="state loading">Checking your account…</div></div></section>`;
 
   const content = container.querySelector('#gv-tracker-content');
   if (!configured || !supabase) {
@@ -78,7 +78,7 @@ export async function mountGameTracker(container, { game, configured }) {
     return;
   }
   if (!game.id) {
-    content.innerHTML = '<div class="state info"><h3>This title is not in the connected catalog</h3><p>Apply the GTA catalog seed before creating account progress for this title.</p></div>';
+    content.innerHTML = '<div class="state info"><h3>GTA VI is not in the connected catalog</h3><p>Apply the GTA VI catalog seed before creating account progress.</p></div>';
     return;
   }
 

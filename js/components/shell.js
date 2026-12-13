@@ -8,7 +8,7 @@ const primary = [
   ['home', 'home', 'GTA Feed', '/pages/home.html'],
   ['explore', 'explore', 'Explore', '/pages/explore.html'],
   ['communities', 'communities', 'Communities', '/pages/communities.html'],
-  ['games', 'games', 'GTA games', '/games/index.html'],
+  ['games', 'games', 'GTA VI', '/games/index.html'],
   ['creators', 'creator', 'Creator hub', '/pages/creators.html'],
   ['media', 'media', 'Clips & media', '/pages/media.html'],
   ['streams', 'streams', 'Streams', '/pages/streams.html'],
@@ -20,10 +20,11 @@ const social = [
   ['notifications', 'notifications', 'Notifications', '/pages/notifications.html'],
   ['history', 'history', 'Achievements & history', '/pages/history.html'],
   ['news', 'news', 'News Feed', '/pages/news.html'],
+  ['relationships', 'heart', 'Relationship hub', '/pages/relationships.html'],
 ];
 const account = [
   ['account', 'account', 'Account overview', '/pages/account.html'],
-  ['subscriptions', 'subscription', 'Membership', '/pages/subscriptions.html'],
+  ['subscriptions', 'link', 'Free tools & links', '/pages/subscriptions.html'],
   ['settings', 'settings', 'Settings', '/pages/settings.html'],
   ['help', 'help', 'Guidelines & help', '/pages/help.html'],
 ];
@@ -33,7 +34,7 @@ async function loadSidebarIdentity(root) {
   const target = root.querySelector('#sidebar-identity');
   if (!target) return;
   if (!SUPABASE_CONFIGURED || !supabase) {
-    target.innerHTML = `${avatarMarkup({ id: 'guest-player' },'sidebar-player-avatar','GameVault player avatar')}<div class="sidebar-player-copy"><strong>Guest player</strong><small>Your GTA community starts here</small></div><div class="sidebar-player-actions"><a class="btn btn-primary" href="/pages/login.html">Sign in</a><a href="/pages/signup.html">Create account</a></div>`;
+    target.innerHTML = `${avatarMarkup({ id: 'guest-player' },'sidebar-player-avatar','GameVault player avatar')}<div class="sidebar-player-copy"><strong>Guest player</strong><small>Your GTA VI community starts here</small></div><div class="sidebar-player-actions"><a class="btn btn-primary" href="/pages/login.html">Sign in</a><a href="/pages/signup.html">Create account</a></div>`;
     return;
   }
   try {
@@ -68,14 +69,14 @@ export function renderShell(page, title, description) {
   root.classList.add('app-frame');
   root.dataset.page = page;
   root.innerHTML = `
-    <div class="boot-splash" id="boot-splash" role="status" aria-label="Opening GameVault"><span class="gv-logo-frame gv-logo-large"><img src="/assets/vault-guide-skull.png" alt=""></span><span>GAMEVAULT</span><small>THE GRAND THEFT AUTO COMMUNITY</small><i></i></div>
+    <div class="boot-splash" id="boot-splash" role="status" aria-label="Opening GameVault"><span class="gv-logo-frame gv-logo-large"><img src="/assets/vault-guide-skull.png" alt=""></span><span>GAMEVAULT</span><small>THE GTA VI COMMUNITY</small><i></i></div>
     <header class="topbar">
       <div class="window-lights" role="group" aria-label="Quick color themes">${quickThemes.map(theme => `<button type="button" data-theme-choice="${theme.id}" aria-label="Use ${escapeHTML(theme.name)} theme" title="${escapeHTML(theme.name)} theme" aria-pressed="${getSavedTheme() === theme.id}" style="--quick-theme-a:${theme.colors[0]};--quick-theme-b:${theme.colors[1]}"></button>`).join('')}</div>
       <span class="quick-theme-status" id="quick-theme-status" role="status" aria-live="polite"></span>
       <button class="btn icon-btn mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">${icon('menu')}</button>
       <a class="mobile-brand" href="/pages/home.html" aria-label="GameVault home"><span class="gv-logo-frame"><img src="/assets/vault-guide-skull.png" alt=""></span><span class="gv-brand-word">GAME<b>VAULT</b></span></a>
       <span class="crumb">${escapeHTML(title)}</span>
-      <label class="top-search" aria-label="Search GameVault"><span>${icon('search')}</span><input id="global-search" placeholder="Search GTA titles, maps, crews…" autocomplete="off"><kbd>/</kbd></label>
+      <label class="top-search" aria-label="Search GameVault"><span>${icon('search')}</span><input id="global-search" placeholder="Search GTA VI, Leonida, crews…" autocomplete="off"><kbd>/</kbd></label>
       <span class="topbar-motto">VICE CITY · AFTER DARK</span>
       <div class="top-actions"><a class="btn account-link sign-in-link" href="/pages/login.html">Sign in</a><a class="btn btn-primary account-link join-link" href="/pages/signup.html">Join GameVault</a></div>
     </header>
@@ -89,17 +90,17 @@ export function renderShell(page, title, description) {
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="/pages/home.html" aria-label="GameVault home"><span class="gv-logo-frame"><img src="/assets/vault-guide-skull.png" alt="GameVault skull mark"></span><span class="gv-brand-word">GAME<b>VAULT</b></span></a>
       <section class="sidebar-player" id="sidebar-identity" aria-label="Player account"><div class="sidebar-player-loading">Loading player space…</div></section>
-      <div class="nav-label">PLAY</div><nav class="nav-list" aria-label="Play">${[primary[0],primary[3],['library','library','My game library','/games/library/']].map(item => link(item, page)).join('')}</nav>
+      <div class="nav-label">PLAY</div><nav class="nav-list" aria-label="Play">${[primary[0],primary[3],['library','library','My GTA VI library','/games/library/']].map(item => link(item, page)).join('')}</nav>
       <div class="nav-label">DISCOVER</div><nav class="nav-list" aria-label="Discover">${[primary[1],primary[2],primary[8]].map(item => link(item, page)).join('')}</nav>
-      <details class="nav-more" ${['streams','media','creators','messages','notifications','challenges','history','news'].includes(page) ? 'open' : ''}><summary>More features ${icon('chevron-down','nav-chevron')}</summary><nav class="nav-list" aria-label="More features">${[primary[6],primary[5],primary[4],social[0],social[1],primary[7],social[2],social[3]].map(item => link(item, page)).join('')}</nav></details>
+      <details class="nav-more" ${['streams','media','creators','messages','notifications','challenges','history','news','relationships'].includes(page) ? 'open' : ''}><summary>More features ${icon('chevron-down','nav-chevron')}</summary><nav class="nav-list" aria-label="More features">${[social[4],primary[6],primary[5],primary[4],social[0],social[1],primary[7],social[2],social[3]].map(item => link(item, page)).join('')}</nav></details>
       <div class="nav-label">ACCOUNT</div>
       <nav class="nav-list" aria-label="Account">${account.map(item => link(item, page)).join('')}<span id="moderation-nav"></span></nav>
-      <div class="sidebar-foot"><div class="sidebar-wordmark">GAME<b>VAULT</b></div><span>GRAND THEFT AUTO COMMUNITY</span></div>
+      <div class="sidebar-foot"><div class="sidebar-wordmark">GAME<b>VAULT</b></div><span>GTA VI COMMUNITY</span></div>
     </aside>
     <button class="sidebar-scrim" type="button" aria-label="Close navigation"></button>
     <section class="main-column">
       <main class="page-wrap"><div class="page-heading"><div><p class="eyebrow">GAMEVAULT · GTA COMMUNITY</p><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p></div></div><div id="backend-status" aria-live="polite"></div><div id="page-content" aria-live="polite"></div></main>
-      <footer class="app-footer"><span>GameVault · Grand Theft Auto community · <a href="/pages/help.html">Guidelines</a> · Backend status is shown on data-backed pages.</span><details class="icon-credit"><summary>Icon credits</summary><p>Navigation icons use <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noreferrer">Lucide</a> (ISC). Social platform marks use <a href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noreferrer">Simple Icons</a> (CC0); platform marks remain trademarks of their owners. Full notices are in <a href="/ASSET-RIGHTS.md">ASSET-RIGHTS.md</a>.</p></details></footer>
+      <footer class="app-footer"><span>GameVault · GTA VI community · <a href="/pages/help.html">Guidelines</a> · Backend status is shown on data-backed pages.</span><details class="icon-credit"><summary>Icon credits</summary><p>Navigation icons use <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noreferrer">Lucide</a> (ISC). Social platform marks use <a href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noreferrer">Simple Icons</a> (CC0); platform marks remain trademarks of their owners. Full notices are in <a href="/ASSET-RIGHTS.md">ASSET-RIGHTS.md</a>.</p></details></footer>
     </section>
     <nav class="mobile-nav" aria-label="Quick navigation">${[['home','home','Home','/pages/home.html'],['explore','explore','Explore','/pages/explore.html'],['games','games','GTA','/games/index.html'],['maps','maps','Worlds','/pages/maps.html'],['account','account','Account','/pages/account.html']].map(([id,iconKey,label,url]) => `<a href="${url}" ${id === page || id === 'library' && page === 'account-games' ? 'aria-current="page"' : ''}><span class="mobile-nav-icon">${icon(iconKey)}</span><span>${label}</span></a>`).join('')}</nav>`;
 

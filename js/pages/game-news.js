@@ -13,9 +13,9 @@ const when = value => value ? new Date(value).toLocaleString(undefined, { dateSt
 mountPage({
   page: 'news',
   title: 'GTA News Feed',
-  description: 'A source-linked community feed for the Grand Theft Auto series. Posts are reviewed by GameVault moderators.',
+  description: 'A source-linked GTA VI community feed. Posts are reviewed by GameVault moderators.',
   run: async ({ root, supabase, configured }) => {
-    root.innerHTML = `<section class="gv-news-intro"><div><p class="eyebrow">VICE CITY · LOS SANTOS · LIBERTY CITY</p><h2>Stay in the loop.</h2><p>Browse community-submitted stories with links back to their sources. GameVault does not speak for Rockstar Games and does not present unverified posts as official announcements.</p><div class="row"><a class="btn btn-primary" href="https://www.rockstargames.com/newswire" target="_blank" rel="noopener noreferrer">Rockstar Newswire ${icon('external-link')}</a><a class="btn" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">GTA VI official page ${icon('external-link')}</a><a class="btn" href="https://www.rockstargames.com/gta-online" target="_blank" rel="noopener noreferrer">GTA Online official page ${icon('external-link')}</a></div></div><div class="gv-news-mark" aria-hidden="true">${icon('media')}</div></section><section class="surface gv-news-panel"><div class="gv-news-toolbar"><div><h2 class="section-title">Community feed</h2><p class="muted tiny">Only approved submissions appear here. Each card links to its original source.</p></div><label class="field-wrap">Filter by title<select class="select" id="game-news-filter"><option value="all">All Grand Theft Auto</option></select></label></div><div id="game-news-feed"><div class="state loading">Loading approved links…</div></div></section><section id="game-news-submit"></section><section id="game-news-pending"></section>`;
+    root.innerHTML = `<section class="gv-news-intro"><div><p class="eyebrow">LEONIDA · VICE CITY · GTA VI</p><h2>Stay in the loop.</h2><p>Browse community-submitted stories with links back to their sources. GameVault does not speak for Rockstar Games and does not present unverified posts as official announcements.</p><div class="row"><a class="btn btn-primary" href="https://www.rockstargames.com/newswire" target="_blank" rel="noopener noreferrer">Rockstar Newswire ${icon('external-link')}</a><a class="btn" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">GTA VI official page ${icon('external-link')}</a></div></div><div class="gv-news-mark" aria-hidden="true">${icon('media')}</div></section><section class="surface gv-news-panel"><div class="gv-news-toolbar"><div><h2 class="section-title">Community feed</h2><p class="muted tiny">Only approved submissions appear here. Each card links to its original source.</p></div><label class="field-wrap">Feed<select class="select" id="game-news-filter"><option value="all">GTA VI news</option></select></label></div><div id="game-news-feed"><div class="state loading">Loading approved links…</div></div></section><section id="game-news-submit"></section><section id="game-news-pending"></section>`;
 
     const feed = root.querySelector('#game-news-feed');
     const configuredNotice = !configured ? '<div class="status-banner"><strong>Backend not configured.</strong><span>News submissions and the reviewed community feed are unavailable until Supabase is configured.</span></div>' : '';
@@ -31,15 +31,19 @@ mountPage({
       return;
     }
     const user = auth.data?.user || null;
-    const gamesResponse = await supabase.from('games').select('id,slug,title').eq('franchise', 'grand-theft-auto').order('title');
+    const gamesResponse = await supabase.from('games').select('id,slug,title').eq('slug', 'grand-theft-auto-vi').order('title');
     if (gamesResponse.error) {
-      feed.innerHTML = `<div class="state error"><h3>GTA catalog unavailable</h3><p>${escapeHtml(gamesResponse.error.message)}</p></div>`;
+      feed.innerHTML = `<div class="state error"><h3>GTA VI catalog unavailable</h3><p>${escapeHtml(gamesResponse.error.message)}</p></div>`;
       return;
     }
     const games = gamesResponse.data || [];
+    if (!games.length) {
+      feed.innerHTML = '<div class="state info"><h3>GTA VI catalog setup needed</h3><p>Apply the GTA VI catalog seed, then refresh this page.</p></div>';
+      return;
+    }
     const gameById = new Map(games.map(game => [game.id, game]));
     const filter = root.querySelector('#game-news-filter');
-    filter.insertAdjacentHTML('beforeend', games.map(game => `<option value="${escapeHtml(game.id)}">${escapeHtml(game.title)}</option>`).join(''));
+    filter.innerHTML = '<option value="all">GTA VI news</option>';
 
     const renderNews = rows => {
       if (!rows?.length) {
@@ -50,14 +54,14 @@ mountPage({
         const source = safeUrl(item.source_url);
         const game = item.game_id ? gameById.get(item.game_id) : null;
         const href = source || 'https://www.rockstargames.com/newswire';
-        return `<article class="gv-news-card"><div class="gv-news-meta"><span class="pill">${escapeHtml(game?.title || 'GTA series')}</span><span>Community-curated source</span><time datetime="${escapeHtml(item.published_at)}">${escapeHtml(when(item.published_at))}</time></div><h3>${escapeHtml(item.title)}</h3>${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ''}<div class="gv-news-source"><span>${escapeHtml(item.source_label)}</span><a class="btn" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Open source ${icon('external-link')}</a></div></article>`;
+        return `<article class="gv-news-card"><div class="gv-news-meta"><span class="pill">${escapeHtml(game?.title || 'GTA VI')}</span><span>Community-curated source</span><time datetime="${escapeHtml(item.published_at)}">${escapeHtml(when(item.published_at))}</time></div><h3>${escapeHtml(item.title)}</h3>${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ''}<div class="gv-news-source"><span>${escapeHtml(item.source_label)}</span><a class="btn" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Open source ${icon('external-link')}</a></div></article>`;
       }).join('')}</div>`;
     };
 
     const loadFeed = async () => {
       feed.innerHTML = '<div class="state loading">Loading approved links…</div>';
       let query = supabase.from('game_news').select('id,title,summary,source_label,source_url,published_at,created_at,game_id')
-        .eq('status', 'approved').order('published_at', { ascending: false }).limit(80);
+        .eq('status', 'approved').eq('game_id', games[0].id).order('published_at', { ascending: false }).limit(80);
       if (filter.value !== 'all') query = query.eq('game_id', filter.value);
       const { data, error } = await query;
       if (error) {
@@ -76,7 +80,7 @@ mountPage({
     if (!user) {
       submitBox.innerHTML = `<div class="state info gv-news-signin"><h3>Share a sourced story</h3><p>Sign in to suggest a news link. Submissions stay private until a moderator reviews them.</p><a class="btn btn-primary" href="/pages/login.html?next=${encodeURIComponent(location.pathname + location.search)}">Sign in to submit</a></div>`;
     } else {
-      submitBox.innerHTML = `<section class="surface gv-news-submit"><div><h2 class="section-title">Suggest a story</h2><p class="muted tiny">Submit a headline, short summary, and an HTTPS source link. Your submission remains pending until a moderator reviews it.</p></div><form id="gv-news-form" class="gv-news-form"><label class="field-wrap">GTA title<select class="select" name="game_id"><option value="">Grand Theft Auto series-wide</option>${games.map(game => `<option value="${escapeHtml(game.id)}">${escapeHtml(game.title)}</option>`).join('')}</select></label><label class="field-wrap">Headline<input class="field" name="title" maxlength="160" minlength="3" required></label><label class="field-wrap">Source or publisher name<input class="field" name="source_label" maxlength="80" placeholder="e.g. Rockstar Newswire" required></label><label class="field-wrap">Original source URL<input class="field" type="url" name="source_url" placeholder="https://…" required></label><label class="field-wrap">Short summary <span class="muted">optional</span><textarea class="textarea" name="summary" maxlength="1600" placeholder="A brief summary in your own words"></textarea></label><label class="field-wrap">Published date <span class="muted">optional</span><input class="field" type="datetime-local" name="published_at"></label><div id="gv-news-form-feedback" aria-live="polite"></div><button type="submit" class="btn btn-primary">Submit for review ${icon('send')}</button></form><div id="gv-news-my-submissions"></div></section>`;
+      submitBox.innerHTML = `<section class="surface gv-news-submit"><div><h2 class="section-title">Suggest a GTA VI story</h2><p class="muted tiny">Submit a headline, short summary, and an HTTPS source link. Your submission remains pending until a moderator reviews it.</p></div><form id="gv-news-form" class="gv-news-form"><input type="hidden" name="game_id" value="${escapeHtml(games[0].id)}"><label class="field-wrap">Headline<input class="field" name="title" maxlength="160" minlength="3" required></label><label class="field-wrap">Source or publisher name<input class="field" name="source_label" maxlength="80" placeholder="e.g. Rockstar Newswire" required></label><label class="field-wrap">Original source URL<input class="field" type="url" name="source_url" placeholder="https://…" required></label><label class="field-wrap">Short summary <span class="muted">optional</span><textarea class="textarea" name="summary" maxlength="1600" placeholder="A brief summary in your own words"></textarea></label><label class="field-wrap">Published date <span class="muted">optional</span><input class="field" type="datetime-local" name="published_at"></label><div id="gv-news-form-feedback" aria-live="polite"></div><button type="submit" class="btn btn-primary">Submit for review ${icon('send')}</button></form><div id="gv-news-my-submissions"></div></section>`;
       const form = submitBox.querySelector('#gv-news-form');
       const feedback = submitBox.querySelector('#gv-news-form-feedback');
       form.addEventListener('submit', async event => {

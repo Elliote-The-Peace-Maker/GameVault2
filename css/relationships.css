@@ -1,0 +1,86 @@
+/* Private GTA VI relationship journal: personal observations, with theories kept distinct. */
+[data-app-shell] .gv-rel-intro{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(22px,4vw,42px);margin-bottom:14px;border:1px solid var(--line,#ffffff18);border-radius:19px;background:radial-gradient(ellipse at 86% 8%,color-mix(in srgb,var(--accent-secondary,#ed489e) 21%,transparent),transparent 43%),linear-gradient(140deg,#10121c,#171020 72%,#251022);overflow:hidden}
+[data-app-shell] .gv-rel-intro>div:first-child{max-width:900px}
+[data-app-shell] .gv-rel-intro h2{font:700 clamp(23px,3vw,36px)/1.12 'Space Grotesk',sans-serif;margin:0 0 10px}
+[data-app-shell] .gv-rel-intro p:not(.eyebrow){max-width:820px;color:var(--muted,#b9b5c8);font-size:12px;line-height:1.75}
+[data-app-shell] .gv-rel-intro .gv-rel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+[data-app-shell] .gv-rel-mark{width:66px;height:66px;display:grid;place-items:center;flex:none;border:1px solid color-mix(in srgb,var(--accent-secondary,#eb4c9c) 55%,transparent);border-radius:22px;color:var(--accent-secondary,#eb4c9c);background:color-mix(in srgb,var(--accent-secondary,#eb4c9c) 10%,transparent);box-shadow:0 0 34px color-mix(in srgb,var(--accent-secondary,#eb4c9c) 18%,transparent)}
+[data-app-shell] .gv-rel-mark .vexra-icon{width:30px;height:30px}
+[data-app-shell] .gv-rel-confirmed{padding:clamp(17px,3vw,27px);margin:0 0 14px;border:1px solid var(--line,#ffffff18);border-radius:15px;background:linear-gradient(135deg,#171323,#10131c)}
+[data-app-shell] .gv-rel-confirmed h2{margin:0 0 13px;font:700 19px 'Space Grotesk',sans-serif}
+[data-app-shell] .gv-rel-confirmed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+[data-app-shell] .gv-rel-confirmed-grid article{padding:12px;border:1px solid var(--line,#ffffff14);border-radius:11px;background:#ffffff03}
+[data-app-shell] .gv-rel-confirmed-grid strong{font:600 11px 'Space Grotesk',sans-serif}
+[data-app-shell] .gv-rel-confirmed-grid p{margin:6px 0 0;color:var(--muted,#aaa);font-size:10px;line-height:1.6}
+[data-app-shell] .gv-rel-confirmed>.gv-rel-source{margin-top:12px}
+[data-app-shell] .gv-rel-boundary{display:grid;gap:4px;padding:13px 16px;margin:0 0 18px;border:1px solid color-mix(in srgb,var(--accent-secondary,#eb4c9c) 28%,transparent);border-radius:12px;background:#ffffff03;color:var(--muted,#aaa);font-size:10px;line-height:1.65}
+[data-app-shell] .gv-rel-boundary strong{color:var(--text,#f4f0fb);font-size:11px}
+[data-app-shell] .gv-rel-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px}
+[data-app-shell] .gv-rel-stats>div{display:grid;gap:4px;min-height:75px;padding:14px 16px;border:1px solid var(--line,#ffffff17);border-radius:14px;background:linear-gradient(145deg,#ffffff07,#ffffff02)}
+[data-app-shell] .gv-rel-stats strong{font:700 23px 'Space Grotesk',sans-serif;color:var(--accent-secondary,#ed489e)}
+[data-app-shell] .gv-rel-stats span{font-size:10px;color:var(--muted,#aaa)}
+[data-app-shell] .gv-rel-editor{padding:clamp(16px,2.5vw,25px);margin-bottom:24px;scroll-margin-top:20px}
+[data-app-shell] .gv-rel-editor h2,[data-app-shell] .gv-rel-list-section h2{font:700 19px 'Space Grotesk',sans-serif;margin:0 0 6px}
+[data-app-shell] .gv-rel-editor .home-section-heading{align-items:flex-start;margin-bottom:15px}
+[data-app-shell] .gv-rel-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}
+[data-app-shell] .gv-rel-form .field-wrap{min-width:0}
+[data-app-shell] .gv-rel-form .textarea{min-height:96px;resize:vertical}
+[data-app-shell] .gv-rel-wide{grid-column:1/-1}
+[data-app-shell] .gv-rel-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+[data-app-shell] .gv-rel-form-actions #gv-rel-feedback{flex:1 1 100%;min-height:0;font-size:10px}
+[data-app-shell] .gv-rel-form-actions #gv-rel-feedback:empty{display:none}
+[data-app-shell] .gv-rel-form-actions #gv-rel-feedback.state{padding:9px 11px}
+[data-app-shell] .gv-rel-list-section{margin:0 0 22px}
+[data-app-shell] .gv-rel-list-section>.home-section-heading{align-items:flex-end;margin-bottom:11px}
+[data-app-shell] .gv-rel-list-tools{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+[data-app-shell] .gv-rel-list-tools .check-line{font-size:10px;white-space:nowrap}
+[data-app-shell] .gv-rel-list{display:grid;gap:10px}
+[data-app-shell] .gv-rel-entry{min-width:0;padding:15px 17px;border:1px solid var(--line,#ffffff17);border-radius:15px;background:linear-gradient(145deg,#ffffff07,#ffffff02)}
+[data-app-shell] .gv-rel-entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:13px}
+[data-app-shell] .gv-rel-entry-head h3{margin:0 0 4px;font:600 14px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+[data-app-shell] .gv-rel-entry-head small{font-size:9px;color:var(--muted,#999)}
+[data-app-shell] .gv-rel-entry-head .eyebrow{margin:0 0 5px}
+[data-app-shell] .gv-rel-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+[data-app-shell] .gv-rel-actions .btn{min-height:31px;padding:6px 10px;font-size:9px}
+[data-app-shell] .gv-rel-delete{color:#e39aaa}
+[data-app-shell] .gv-rel-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+[data-app-shell] .gv-rel-entry-grid>div{padding:11px 12px;border:1px solid var(--line,#ffffff12);border-radius:10px;background:#00000014}
+[data-app-shell] .gv-rel-entry-grid small{color:var(--accent-secondary,#ed489e);font-size:9px;text-transform:uppercase;letter-spacing:.09em}
+[data-app-shell] .gv-rel-entry-grid p{font-size:11px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0}
+[data-app-shell] .gv-rel-entry-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+[data-app-shell] .gv-rel-entry-tags .pill{font-size:9px}
+[data-app-shell] .gv-rel-source{display:inline-flex;align-items:center;gap:5px;margin-top:10px;color:var(--muted,#bbb);font-size:10px}
+[data-app-shell] .gv-rel-source .vexra-icon{width:13px;height:13px}
+[data-app-shell] .gv-rel-spoiler{margin-top:10px;border:1px solid color-mix(in srgb,var(--accent-secondary,#ed489e) 28%,transparent);border-radius:10px;background:#00000012}
+[data-app-shell] .gv-rel-spoiler>summary{display:grid;gap:4px;padding:10px 12px;cursor:pointer;list-style:none}
+[data-app-shell] .gv-rel-spoiler>summary::-webkit-details-marker{display:none}
+[data-app-shell] .gv-rel-spoiler-label{color:var(--accent-secondary,#ed489e);font-size:9px;text-transform:uppercase;letter-spacing:.09em}
+[data-app-shell] .gv-rel-spoiler>summary strong{font:600 12px 'Space Grotesk',sans-serif}
+[data-app-shell] .gv-rel-spoiler>summary small{color:var(--muted,#999);font-size:9px}
+[data-app-shell] .gv-rel-spoiler .gv-rel-entry-body{padding:0 12px 12px}
+[data-app-shell] .gv-rel-empty{padding:18px}
+[data-app-shell] .gv-rel-ideas{padding:clamp(16px,2.5vw,24px);margin-bottom:18px}
+[data-app-shell] .gv-rel-idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+[data-app-shell] .gv-rel-idea-grid article{padding:12px;border:1px solid var(--line,#ffffff14);border-radius:11px;background:#ffffff03}
+[data-app-shell] .gv-rel-idea-grid strong{font:600 11px 'Space Grotesk',sans-serif}
+[data-app-shell] .gv-rel-idea-grid p{margin:6px 0 0;color:var(--muted,#aaa);font-size:10px;line-height:1.6}
+[data-app-shell] .gv-rel-compare{padding:clamp(16px,2.5vw,24px);margin-bottom:22px}
+[data-app-shell] .gv-rel-compare h2{font:700 19px 'Space Grotesk',sans-serif;margin:0 0 5px}
+[data-app-shell] .gv-rel-compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:10px}
+[data-app-shell] .gv-rel-compare-controls .field-wrap{min-width:0}
+[data-app-shell] .gv-rel-comparison{margin-top:13px}
+[data-app-shell] .gv-rel-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[data-app-shell] .gv-rel-compare-side{display:grid;align-content:start;gap:8px;min-width:0;padding:12px;border:1px solid var(--line,#ffffff16);border-radius:12px;background:#ffffff03}
+[data-app-shell] .gv-rel-compare-side>h3{font:600 12px 'Space Grotesk',sans-serif;margin:0 0 2px}
+[data-app-shell] .gv-rel-compare-note{display:grid;gap:5px;padding:10px;border:1px solid var(--line,#ffffff12);border-radius:9px;background:#00000012;overflow-wrap:anywhere}
+[data-app-shell] .gv-rel-compare-note>small{color:var(--accent-secondary,#ed489e);font-size:9px}
+[data-app-shell] .gv-rel-compare-note>strong{font:600 11px 'Space Grotesk',sans-serif}
+[data-app-shell] .gv-rel-compare-note>p{margin:0;color:var(--muted,#aaa);font-size:10px;line-height:1.55;white-space:pre-wrap}
+[data-app-shell] .gv-rel-compare-note>summary{cursor:pointer;color:var(--accent-secondary,#ed489e);font-size:9px}
+[data-app-shell] .gv-rel-filter-bar{display:grid;grid-template-columns:1.5fr 1fr 1fr;align-items:end;gap:9px;margin-bottom:10px}
+[data-app-shell] .gv-rel-filter-bar .field-wrap{min-width:0}
+@media(max-width:850px){[data-app-shell] .gv-rel-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}[data-app-shell] .gv-rel-filter-bar .field-wrap:first-child{grid-column:1/-1}}
+@media(max-width:620px){[data-app-shell] .gv-rel-compare-controls,[data-app-shell] .gv-rel-filter-bar{grid-template-columns:1fr}[data-app-shell] .gv-rel-filter-bar .field-wrap:first-child{grid-column:1}[data-app-shell] .gv-rel-compare-controls .btn{width:100%;justify-content:center}[data-app-shell] .gv-rel-compare-grid{grid-template-columns:1fr}}
+@media(max-width:620px){[data-app-shell] .gv-rel-confirmed-grid{grid-template-columns:1fr}}
+@media(max-width:850px){[data-app-shell] .gv-rel-form{grid-template-columns:repeat(2,minmax(0,1fr))}[data-app-shell] .gv-rel-idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){[data-app-shell] .gv-rel-intro{padding:20px}[data-app-shell] .gv-rel-mark{display:none}[data-app-shell] .gv-rel-stats{gap:6px}[data-app-shell] .gv-rel-stats>div{padding:10px;min-height:65px}[data-app-shell] .gv-rel-stats strong{font-size:18px}[data-app-shell] .gv-rel-stats span{font-size:8px}[data-app-shell] .gv-rel-form{grid-template-columns:1fr}[data-app-shell] .gv-rel-wide{grid-column:1}[data-app-shell] .gv-rel-editor .home-section-heading,[data-app-shell] .gv-rel-list-section>.home-section-heading{align-items:stretch;flex-direction:column}[data-app-shell] .gv-rel-list-tools{justify-content:flex-start}[data-app-shell] .gv-rel-entry-grid{grid-template-columns:1fr}[data-app-shell] .gv-rel-entry-head{flex-direction:column}[data-app-shell] .gv-rel-actions{width:100%}[data-app-shell] .gv-rel-actions .btn{flex:1;justify-content:center}}

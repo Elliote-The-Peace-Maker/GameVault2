@@ -8,6 +8,16 @@ dist/
 
 build-check/
 
+# Local-only generated reports, source screenshots, and dev-server logs.
+# Do not include these artifacts in the public repository or Pages build.
+output/
+tmp/
+
+# Keep the GTA VI project focused on its Leonida atlas layer; supplied maps
+# for earlier GTA titles remain local and are not included in the public site.
+public/assets/maps/atlas/*
+!public/assets/maps/atlas/gta6-leonida.jpg
+
 .supabase-cli-home/
 *.log
 __pycache__/

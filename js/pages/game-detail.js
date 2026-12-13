@@ -10,13 +10,13 @@ const slug = document.body.dataset.slug || location.pathname.split('/').filter(B
 const localGame = catalog.find(function (game) { return game.slug === slug; });
 
 function showNotFound(root) {
-  root.innerHTML = '<div class="state info"><h3>This title is outside the GTA catalog</h3><p>GameVault is now focused on Grand Theft Auto. Browse the curated series directory to find a title.</p><a class="btn btn-primary" href="/games/index.html">Browse GTA games</a></div>';
+  root.innerHTML = '<div class="state info"><h3>This title is outside the GTA VI hub</h3><p>GameVault is now a community platform focused exclusively on Grand Theft Auto VI.</p><a class="btn btn-primary" href="/games/index.html">Open GTA VI hub</a></div>';
 }
 
 mountPage({
   page: 'games',
-  title: 'GTA title page',
-  description: 'Game details, connected communities, posts, and your personal library controls.',
+  title: 'GTA VI game hub',
+  description: 'GTA VI details, connected communities, posts, your library, and player relationship notes.',
   backend: false,
   run: async function ({ root, configured }) {
     if (!localGame) {
@@ -37,7 +37,7 @@ mountPage({
         });
         sourceLabel = 'Supabase catalog';
       } else {
-        root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>Catalog seed needed.</strong> This curated GTA title is not in the connected database yet, so account library actions are unavailable.</span></div>');
+        root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>GTA VI catalog seed needed.</strong> The game page is using bundled GTA VI reference data; account library actions need the connected catalog row.</span></div>');
       }
     } else {
       root.insertAdjacentHTML('beforeend', '<div class="status-banner"><span aria-hidden="true">⌁</span><span><strong>Backend not configured.</strong> Showing catalog reference information only. Library and community activity are not live.</span></div>');
@@ -65,8 +65,8 @@ mountPage({
       '<section class="gv-game-hero gv-game-hero-' + gameStyle + '"><div class="gv-game-hero-art" aria-hidden="true">' + cover + '<span class="gv-art-sun"></span><span class="gv-art-grid"></span></div>' +
       '<div class="gv-game-hero-copy"><p class="eyebrow">' + escapeHTML(game.setting || 'Grand Theft Auto') + ' · ' + upcomingLabel + '</p>' +
       '<h2>' + escapeHTML(game.title) + '</h2><p>' + escapeHTML(game.description) + '</p>' + imageCredit +
-      '<div class="row"><a class="btn btn-primary" href="/games/library/">Open my GTA library ' + icon('arrow-right') + '</a>' +
-      '<a class="btn" href="/pages/maps.html">Explore this world ' + icon('maps') + '</a></div><small>Catalog reference · ' + escapeHTML(sourceLabel) + '</small></div></section>' +
+      '<div class="row"><a class="btn btn-primary" href="/games/library/">Open my GTA VI library ' + icon('arrow-right') + '</a>' +
+      '<a class="btn" href="/pages/relationships.html">Relationship journal ' + icon('heart') + '</a><a class="btn" href="/pages/maps.html">Explore Leonida ' + icon('maps') + '</a></div><small>Catalog reference · ' + escapeHTML(sourceLabel) + '</small></div></section>' +
       '<div id="gv-game-tracker"></div>' +
       '<div class="split gv-game-detail-layout"><section class="surface surface-pad"><h2 class="section-title">Platforms & editions</h2>' +
       '<p class="muted tiny">' + escapeHTML(game.catalog_note || 'Platform availability varies by edition. Check the publisher for current details.') + '</p>' +
@@ -74,9 +74,9 @@ mountPage({
       '<div class="divider"></div><h2 class="section-title">Related GTA communities</h2><div id="related-community"><div class="state loading">Checking for public communities…</div></div>' +
       '<h2 class="section-title" style="margin-top:18px">Community posts</h2><div id="related-posts"><div class="state loading">Checking for real posts…</div></div>' +
       '<p class="gv-theme-note" style="margin-top:15px">GameVault is a fan community. Screenshots and cover art shown here are local prototype references with permission pending; there is no Rockstar account, gameplay, or store integration.</p></section>' +
-      '<aside class="surface surface-pad"><h2 class="section-title">Add to your library</h2><p class="muted tiny">Save this title to your signed-in GameVault account and track it in your GTA collection.</p>' +
-      '<button class="btn btn-primary" id="library-add" ' + (!configured || !game.id ? 'disabled' : '') + '>Add to GTA library</button>' +
-      '<div class="divider"></div><a class="btn" href="/games/index.html">All GTA titles</a></aside></div>'
+      '<aside class="surface surface-pad"><h2 class="section-title">Add GTA VI to your library</h2><p class="muted tiny">Save the game to your signed-in GameVault account and track your GTA VI progress.</p>' +
+      '<button class="btn btn-primary" id="library-add" ' + (!configured || !game.id ? 'disabled' : '') + '>Add GTA VI to library</button>' +
+      '<div class="divider"></div><a class="btn" href="/games/index.html">Return to GTA VI hub</a></aside></div>'
     );
 
     await mountGameTracker(root.querySelector('#gv-game-tracker'), { game, configured });
@@ -125,7 +125,7 @@ mountPage({
         }
         const result = await setGameSelection(auth.data.user.id, game.id, { is_favorite: false, is_currently_playing: false });
         if (result.error) throw result.error;
-        button.textContent = 'Added to GTA library ✓';
+        button.textContent = 'Added to GTA VI library ✓';
       } catch (error) {
         button.disabled = false;
         button.textContent = 'Could not add — retry';

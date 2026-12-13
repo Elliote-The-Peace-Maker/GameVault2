@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Leonida & Vice City",
+    "game_label": "Grand Theft Auto VI",
+    "era": "GTA VI · modern day",
+    "games": [
+      "grand-theft-auto-vi"
+    ],
+    "image": "/assets/maps/atlas/gta6-leonida.jpg",
+    "description": "A community reference map layer for Leonida and Vice City.",
+    "note": "The base image is a supplied project asset, not a live in-game map. Community pins are submitted for moderation; no Rockstar telemetry is connected."
+  }
+]

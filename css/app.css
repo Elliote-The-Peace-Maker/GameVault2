@@ -805,6 +805,11 @@ body:has([data-app-shell].app-frame)::before{opacity:.035}
 [data-app-shell] .gv-auth-provider-mark.is-google{background:#f8f7f4;color:#4285f4}
 [data-app-shell] .gv-auth-provider-mark.is-microsoft{background:#e9f3fc;color:#2878bf}
 [data-app-shell] .gv-auth-provider-mark .vexra-icon{width:15px;height:15px}
+[data-app-shell] .gv-auth-provider-mark.is-brand{border-color:#ffffff;background:#f7f7f8}
+[data-app-shell] .gv-auth-provider-mark.is-brand>svg{display:block;width:17px;height:17px}
+[data-app-shell] .gv-auth-provider-mark.is-brand>img{display:block;width:17px;height:17px;object-fit:contain}
+[data-app-shell] .gv-auth-provider-mark.is-brand.is-steam>svg{width:20px;height:20px}
+[data-app-shell] .gv-auth-provider-mark.is-brand.is-xbox>svg{width:18px;height:18px}
 [data-app-shell] .gv-platform-login{padding:13px;border:1px solid #253746;border-radius:10px;background:linear-gradient(135deg,#101a27,#11121b)}
 [data-app-shell] .gv-platform-login-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
 [data-app-shell] .gv-platform-login-heading strong{color:#e2eff4;font:700 12px 'Rajdhani','DM Sans',sans-serif;letter-spacing:.04em}
@@ -905,6 +910,40 @@ html[data-gv-theme] [data-app-shell] .vault-spotlight,
 html[data-gv-theme] [data-app-shell] .feature-hero,
 html[data-gv-theme] [data-app-shell] .profile-cover,
 html[data-gv-theme] [data-app-shell] .gv-subscription-hero {border-color:color-mix(in srgb,var(--accent-secondary) 48%,var(--line))}
+
+/* Free access and affiliate links */
+[data-app-shell] .gv-free-hero {border-color:#cf4e9b}
+[data-app-shell] .gv-free-signal {border-color:#dc64b5;box-shadow:0 0 40px #e54fac20,inset 0 0 30px #e54fac12}
+[data-app-shell] .gv-free-signal strong {font-size:23px;color:#ff9bd6}
+[data-app-shell] .gv-free-signal small {color:#f1a8d5}
+[data-app-shell] .gv-affiliate-section {margin-top:24px}
+[data-app-shell] .gv-affiliate-section .home-section-heading {align-items:end;margin-bottom:13px}
+[data-app-shell] .gv-affiliate-section .home-section-heading h2 {margin:0 0 6px;color:#eff8fc;font:700 18px 'Orbitron','Space Grotesk',sans-serif}
+[data-app-shell] .gv-affiliate-section .home-section-heading p:not(.eyebrow) {margin:0;color:#aebfca;font:500 12px/1.6 'Rajdhani','DM Sans',sans-serif}
+[data-app-shell] .gv-affiliate-disclosure {margin:0 0 13px;padding:13px 15px;border:1px solid #57405a;border-radius:8px;background:linear-gradient(110deg,#211a29,#111722 72%)}
+[data-app-shell] .gv-affiliate-disclosure strong {color:#f5d7ec;font:700 12px 'Rajdhani','DM Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+[data-app-shell] .gv-affiliate-disclosure p {margin:5px 0 0;color:#c8b9cb;font:500 12px/1.6 'Rajdhani','DM Sans',sans-serif}
+[data-app-shell] .gv-affiliate-empty {display:flex;align-items:center;gap:14px;padding:20px;border:1px dashed #574b5e;border-radius:9px;background:#10121c}
+[data-app-shell] .gv-affiliate-empty-icon {display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #92518c;border-radius:50%;color:#f08ad0;font-size:21px}
+[data-app-shell] .gv-affiliate-empty h3 {margin:0 0 5px;color:#f1e8f2;font:700 14px 'Orbitron','Space Grotesk',sans-serif}
+[data-app-shell] .gv-affiliate-empty p {max-width:780px;margin:0;color:#aeb1c0;font:500 12px/1.6 'Rajdhani','DM Sans',sans-serif}
+[data-app-shell] .gv-affiliate-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+[data-app-shell] .gv-affiliate-card {display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:17px;border:1px solid #30283c;border-radius:9px;background:linear-gradient(145deg,#181721,#10131d)}
+[data-app-shell] .gv-affiliate-card h3 {margin:8px 0;color:#f5edf6;font:700 15px 'Orbitron','Space Grotesk',sans-serif}
+[data-app-shell] .gv-affiliate-card>p:not(.eyebrow) {flex:1;margin:0 0 15px;color:#aeb1c0;font:500 12px/1.6 'Rajdhani','DM Sans',sans-serif}
+[data-app-shell] .gv-affiliate-card .btn {display:inline-flex;align-items:center;gap:7px}
+[data-app-shell] .gv-free-map-note {margin-top:18px}
+[data-app-shell] .gv-external-map {margin:0 0 25px;scroll-margin-top:78px}
+[data-app-shell] .gv-external-map>.home-section-heading {align-items:end;margin-bottom:13px}
+[data-app-shell] .gv-external-map>.home-section-heading h2 {margin:0 0 6px;color:#eff9fc;font:700 18px 'Orbitron','Space Grotesk',sans-serif}
+[data-app-shell] .gv-external-map>.home-section-heading p:not(.eyebrow) {max-width:800px;margin:0;color:#92a9b5;font:500 12px/1.6 'Rajdhani','DM Sans',sans-serif}
+[data-app-shell] .gv-external-map>.home-section-heading .btn {flex:none}
+[data-app-shell] .gv-external-map-frame {height:min(78vh,850px);min-height:550px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#080b12}
+[data-app-shell] .gv-external-map-frame iframe {display:block;width:100%;height:100%;border:0;background:#080b12}
+[data-app-shell] .gv-external-map-note {margin:10px 0 0;color:#9295a4;font:500 11px/1.6 'Rajdhani','DM Sans',sans-serif}
+[data-app-shell] .gv-external-map-note a {color:#f1a8d5;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){[data-app-shell] .gv-affiliate-grid{grid-template-columns:1fr}[data-app-shell] .gv-affiliate-empty{align-items:flex-start}}
+@media(max-width:760px){[data-app-shell] .gv-external-map>.home-section-heading{align-items:flex-start;flex-direction:column}[data-app-shell] .gv-external-map-frame{height:72vh;min-height:500px}}
 html[data-gv-theme] [data-app-shell] .vault-kicker,
 html[data-gv-theme] [data-app-shell] .pill,
 html[data-gv-theme] [data-app-shell] .home-shortcut>span:first-child,

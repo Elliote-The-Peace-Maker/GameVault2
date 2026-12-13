@@ -1,0 +1,19 @@
+.gv-location-gallery{margin:25px 0;padding:21px;border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(125deg,#17121f,#12111a 72%);box-shadow:0 14px 34px #05030955}
+.gv-location-gallery .home-section-heading{align-items:flex-end;margin-bottom:15px}
+.gv-location-gallery .home-section-heading h2{margin:3px 0 5px;font:700 clamp(21px,2.5vw,28px)/1.14 'Space Grotesk',sans-serif;letter-spacing:-.025em}
+.gv-location-gallery .home-section-heading p.muted{max-width:550px;margin:0;font-size:11px}
+.gv-location-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gv-location-card{min-width:0}.gv-location-art{position:relative;isolation:isolate;display:block;overflow:hidden;aspect-ratio:1.34;border:1px solid #ffffff21;border-radius:12px;background:radial-gradient(ellipse at 78% 20%,#ea72aa99,transparent 35%),linear-gradient(135deg,#3a2038,#111b2b 62%,#154d55);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.gv-location-card:hover .gv-location-art,.gv-location-card:focus-visible .gv-location-art{transform:translateY(-3px);border-color:#f883c0aa;box-shadow:0 12px 24px #05030975}
+.gv-location-art img,.gv-location-art-shade{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gv-location-card:hover .gv-location-art img{transform:scale(1.04)}
+.gv-location-art-shade{z-index:-1;background:linear-gradient(0deg,#0a0811e8 0%,#0a081140 66%,transparent 100%)}
+.gv-location-art.is-placeholder .gv-location-art-shade{background:linear-gradient(0deg,#0a0811c8,transparent)}
+.gv-location-label{position:absolute;inset:auto 12px 11px;display:grid;gap:3px;color:#fff}
+.gv-location-label small{color:#ffd0e4;font-size:8px;letter-spacing:.13em;font-weight:800}
+.gv-location-label strong{font:700 18px/1.1 'Space Grotesk',sans-serif}
+.gv-location-label>span{color:#e2dce8;font-size:9px}.gv-location-label i{font-style:normal}
+.gv-preview-note{margin:11px 1px 0;color:#9e98ac;font-size:9px;line-height:1.5}
+@media(max-width:860px){.gv-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gv-location-gallery{padding:15px;margin:18px 0}.gv-location-gallery .home-section-heading{align-items:flex-start;flex-direction:column;gap:10px}.gv-location-grid{gap:9px}.gv-location-label{inset:auto 9px 9px}.gv-location-label strong{font-size:15px}.gv-location-art{aspect-ratio:1.1}}
+@media(prefers-reduced-motion:reduce){.gv-location-art,.gv-location-art img{transition:none}}

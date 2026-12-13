@@ -2,7 +2,7 @@ import { renderShell } from '../components/shell.js';
 import { supabase, SUPABASE_CONFIGURED, escapeHTML, getOptionalUser } from '../services/supabase.js';
 import { THEMES, applyTheme, getSavedTheme } from '../services/theme.js';
 
-renderShell('settings', 'Settings', 'Choose a Grand Theft Auto era theme and manage your GameVault account preferences.');
+renderShell('settings', 'Settings', 'Choose a GTA VI inspired color theme and manage your GameVault account preferences.');
 const root = document.querySelector('#page-content');
 const migrationName = 'supabase/migrations/20261024132041_202610230001_gamevault_gta_catalog_and_themes.sql';
 
@@ -14,12 +14,12 @@ function themeCard(theme, selected) {
 
 function accountLinks() {
   const links = [
-    ['Profile', 'Name, username, bio, avatar, and GTA favorites', '/pages/account/profile.html'],
+    ['Profile', 'Name, username, bio, avatar, and GTA VI preferences', '/pages/account/profile.html'],
     ['Privacy', 'Profile visibility and public fields', '/pages/account/privacy.html'],
     ['Security', 'Verified email, password, and account protection', '/pages/account/security.html'],
     ['Notifications', 'Choose which GameVault alerts you receive', '/pages/account/notifications.html'],
-    ['Membership', 'Plan options, map features, and billing status', '/pages/subscriptions.html'],
-    ['GTA library', 'Your saved GTA games and favorites', '/pages/account/games.html'],
+    ['Free tools & links', 'GameVault features are free; see optional partner links', '/pages/subscriptions.html'],
+    ['GTA VI library', 'Your saved GTA VI game and favorites', '/pages/account/games.html'],
     ['Account', 'Account overview and deletion controls', '/pages/account.html']
   ];
   return '<section class="surface surface-pad gv-account-settings"><h2 class="section-title">Account settings</h2><div class="grid grid-3">' +
@@ -55,8 +55,8 @@ async function init() {
     }
   }
 
-  root.innerHTML = '<section class="surface surface-pad gv-theme-settings"><div class="home-section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Choose your era</h2></div><span class="pill">6 original themes</span></div>' +
-    '<p class="muted tiny">GameVault palettes inspired by GTA worlds and eras. Theme changes recolor the interface across pages.</p>' +
+  root.innerHTML = '<section class="surface surface-pad gv-theme-settings"><div class="home-section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Choose a GTA VI palette</h2></div><span class="pill">6 original themes</span></div>' +
+    '<p class="muted tiny">Original GameVault color palettes inspired by GTA VI’s coastal, neon, and after-dark setting. Theme changes recolor the interface across pages.</p>' +
     '<div class="gv-theme-grid">' + THEMES.map(function (theme) { return themeCard(theme, selected); }).join('') + '</div>' +
     '<p class="gv-theme-note">These are original community palettes, not Rockstar UI assets. Map guides use original abstract artwork, not copied in-game maps.</p>' +
     '<div class="gv-theme-feedback" id="theme-feedback" role="status"></div></section>';

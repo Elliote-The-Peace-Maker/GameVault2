@@ -44,7 +44,7 @@ export default defineConfig({
         if (match && !['index.html', 'library'].includes(match[1]) && !gtaSlugs.has(decodeURIComponent(match[1]))) {
           response.statusCode = 404;
           response.setHeader('Content-Type', 'text/plain; charset=utf-8');
-          response.end('GameVault only includes Grand Theft Auto game pages.');
+          response.end('GameVault only includes the GTA VI game page.');
           return;
         }
         next();

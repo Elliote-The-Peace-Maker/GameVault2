@@ -1,0 +1,24 @@
+.gv-auth-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:stretch;max-width:1120px;margin:0 auto}
+.gv-auth-visual{position:relative;isolation:isolate;display:flex;min-height:520px;overflow:hidden;align-items:flex-end;border:1px solid #ffffff20;border-radius:20px;background:radial-gradient(ellipse at 14% 90%,#f22e8c 0,transparent 40%),linear-gradient(135deg,#211e34,#11101b 58%,#412043);box-shadow:0 18px 48px #05030980}
+.gv-auth-art,.gv-auth-shade{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center}
+.gv-auth-shade{z-index:-1;background:linear-gradient(90deg,#0b0910d8 0%,#110d18a8 48%,#130f1750 100%),linear-gradient(0deg,#0b0910f2 0%,transparent 78%)}
+.gv-auth-visual.is-placeholder .gv-auth-shade{background:linear-gradient(0deg,#0b0910e8 0%,#12101a30 100%)}
+.gv-auth-copy{width:min(640px,100%);padding:clamp(22px,4vw,42px)}
+.gv-auth-copy .eyebrow{color:#ffc4df;letter-spacing:.17em}
+.gv-auth-copy h2{max-width:490px;margin:7px 0 10px;font:700 clamp(30px,4vw,48px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#fff;text-shadow:0 4px 28px #0009}
+.gv-auth-copy>p:not(.eyebrow){max-width:480px;color:#e1d8e9;font-size:13px;line-height:1.65}
+.gv-auth-characters{display:flex;gap:10px;margin:20px 0 14px}
+.gv-auth-characters span{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border:1px solid #ffffff26;border-radius:999px;background:#100d18bc;color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(12px)}
+.gv-auth-characters img{width:34px;height:34px;object-fit:contain;border-radius:50%;background:#ffffff18}
+.gv-auth-disclaimer,.gv-auth-credit{display:block;color:#ded5e6;font-size:10px;line-height:1.5}
+.gv-auth-credit{margin-top:4px}.gv-auth-credit a{color:#ffd0e3;text-decoration:underline;text-underline-offset:2px}
+.gv-auth-explore{margin-top:15px}
+.gv-auth-layout .form-card{width:100%;max-width:none;margin:0;align-self:center}
+.gv-auth-layout .form-card h1{margin:0 0 7px;font:700 clamp(26px,3vw,34px)/1.1 'Space Grotesk',sans-serif}
+.gv-auth-layout .form-card>.surface-pad>p.muted{margin-top:0;font-size:12px}
+.gv-auth-layout .surface-pad{padding:clamp(20px,3vw,32px)}
+.gv-platform-auth-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:10px 0 4px}
+.gv-platform-auth-grid .gv-auth-provider{width:100%;min-width:0}
+.gv-platform-login .form-note{margin:0;color:#aab8c2;font-size:10px;line-height:1.55}
+@media(max-width:850px){.gv-auth-layout{grid-template-columns:1fr;max-width:680px}.gv-auth-visual{min-height:350px}.gv-auth-layout .form-card{max-width:680px}}
+@media(max-width:560px){.gv-auth-layout{gap:12px}.gv-auth-visual{min-height:300px;border-radius:15px}.gv-auth-copy{padding:22px}.gv-auth-copy h2{font-size:32px}.gv-auth-layout .surface-pad{padding:20px}.gv-auth-characters{margin:14px 0 10px}}
